@@ -3,7 +3,7 @@
 // [Placeholder] Isi dengan endpoint Formspree-mu, mis. "https://formspree.io/f/xxxxxxx".
 // Jika dikosongkan, form akan membuka aplikasi email lewat mailto: sebagai fallback.
 const FORM_ENDPOINT = "";
-const MAILTO_TO = "hello@example.com"; // [Placeholder]
+const MAILTO_TO = "rendradinata1606@gmail.com";
 
 (function () {
   const form = document.getElementById("contact-form");

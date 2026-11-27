@@ -19,22 +19,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/pages.css" />
-    <link rel="stylesheet" href="css/background.css" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/shell.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/pages.css" />
+    <link rel="stylesheet" href="src/styles/motion.css" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="site-header"></div>
 
     <main id="main">
-      <header class="page-head section--yellow">
+      <header class="page-head ">
         <div class="container">
           <span class="script-label">my work</span>
           <h1>All <span class="highlight highlight--white">Projects</span></h1>
@@ -45,7 +46,7 @@
         </div>
       </header>
 
-      <section class="section section--cream" aria-label="Project list">
+      <section class="section " aria-label="Project list">
         <div class="container">
           <div
             class="filters"
@@ -95,10 +96,11 @@
 
     <div id="site-footer"></div>
 
-    <script src="js/components.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/projects-page.js"></script>
-    <script src="js/background.js"></script>
-  </body>
+    <script src="src/data/site.js"></script>
+    <script src="src/scripts/layout.js"></script>
+    <script src="src/scripts/main.js"></script>
+    <script src="src/data/projects.js"></script>
+    <script src="src/scripts/projects-page.js"></script>
+    <script src="src/scripts/motion.js"></script>
+</body>
 </html>

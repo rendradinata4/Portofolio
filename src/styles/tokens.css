@@ -1,0 +1,45 @@
+/* tokens.css — variabel desain (warna, font, ukuran). Ubah di sini, seluruh situs ikut berubah. */
+:root {
+  /* ---- Warna dasar (gaya Cryptoverse X: hitam pekat + perak) ---- */
+  --bg: #000;                 /* latar halaman: hitam pekat */
+  --ink: #f4f6f9;             /* warna teks utama: putih kebiruan */
+  --mut: #9ba1ab;            /* teks sekunder (abu) */
+  --line: #ffffff1a;          /* garis tipis/border: putih transparan 10% */
+  --line-strong: #ffffff33;   /* border yang lebih tegas */
+  --accent: #8fb4e3;          /* aksen biru baja (dipakai di kata miring heading) */
+
+  /* ---- Gradasi yang dipakai berulang ---- */
+  --metal: linear-gradient(180deg, #ffffff 0%, #c4c8cf 45%, #6c717b 100%);        /* teks metalik vertikal */
+  --metal-x: linear-gradient(100deg, #f2f3f5 0%, #9a9fa8 45%, #3b3f48 100%);      /* teks metalik horizontal (seperti angka 404) */
+  --steel: linear-gradient(100deg, #5d687c 0%, #2b303b 60%, #1d2129 100%);        /* tombol pil abu-baja */
+  --glass: linear-gradient(160deg, #ffffff14 0%, #ffffff06 40%, #ffffff02 100%);  /* isi kartu kaca */
+
+  /* ---- Font ---- */
+  --font: "Outfit", system-ui, sans-serif;   /* satu font geometris tipis untuk semuanya */
+
+  /* ---- Ukuran teks ---- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --fs-h2: clamp(2rem, 4.2vw, 3.1rem);
+  --fs-h1: clamp(3.4rem, 11vw, 8.5rem);      /* judul raksasa hero */
+
+  /* ---- Jarak ---- */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 64px;
+  --section: clamp(64px, 9vw, 112px);        /* jarak vertikal antar-section */
+
+  /* ---- Lengkung sudut & lebar ---- */
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --wrap: 1120px;                            /* lebar maksimum konten */
+  --measure: 60ch;                           /* lebar maksimum paragraf */
+  --tap: 44px;                               /* tinggi minimum area sentuh */
+}
