@@ -1,0 +1,103 @@
+/* preloader.css — layar loading saat pertama masuk situs.
+   Konsep: bola titik halftone (sama seperti hero) yang "terisi cahaya" mengikuti progres,
+   angka persen tipis metalik, kata Design · Code · & Data bergantian gaya (tipis / tebal / garis tepi),
+   lalu layar terbelah ke atas & bawah membuka hero.
+   Dipasangkan dengan src/scripts/preloader.js. Dipakai di index.html saja. */
+
+html.is-preloading { overflow: hidden; }
+html.is-preloading.has-cursor, html.is-preloading.has-cursor * { cursor: default !important; }   /* kursor kustom belum aktif di bawah layar ini */
+
+.preloader { position: fixed; inset: 0; z-index: 9999; overflow: hidden; color: var(--ink); font-family: var(--font); font-weight: 300; }
+html:not(.is-preloading) .preloader:not(.pl-exit) { display: none; }       /* tanpa JS / sudah pernah tampil: tidak muncul sama sekali */
+
+/* ---------- Dua panel hitam yang nanti terbelah ---------- */
+.pl__panel {
+  position: absolute; left: 0; right: 0; height: calc(50% + 1px); background-color: #000;
+  background-image: radial-gradient(circle, #ffffff1c 1px, transparent 1.3px); background-size: 28px 28px;   /* grid titik, sama seperti latar situs */
+  transition: transform 1s cubic-bezier(0.76, 0, 0.16, 1) 0.5s; will-change: transform;
+}
+.pl__panel--t { top: 0; background-position: 50% 100%; }                  /* pola dimulai dari garis belah → titik simetris di tengah */
+.pl__panel--b { bottom: 0; background-position: 50% 0; }
+.pl-exit .pl__panel--t { transform: translateY(-101%); }
+.pl-exit .pl__panel--b { transform: translateY(101%); }
+
+/* Garis cahaya di tengah: menyapu keluar sesaat sebelum layar terbelah */
+.pl__line {
+  position: absolute; left: 0; right: 0; top: 50%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #8fb4e3, #fff, #8fb4e3, transparent); box-shadow: 0 0 18px 1px #8fb4e3aa;
+  transform: scaleX(0); opacity: 0;
+}
+.pl-exit .pl__line { animation: pl-line 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pl-line { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* ---------- Panggung isi ---------- */
+.pl__stage {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s;
+}
+.pl__stage::before {                                                        /* pendar biru lembut di belakang bola */
+  content: ""; position: absolute; width: min(92vw, 760px); aspect-ratio: 1; pointer-events: none;
+  background: radial-gradient(circle, #4a78c02a, transparent 62%);
+}
+.pl-exit .pl__stage { opacity: 0; transform: scale(1.12); filter: blur(10px); }
+
+.pl__core { position: relative; display: grid; justify-items: center; gap: clamp(16px, 2.6vh, 24px); }
+
+/* Bola + dua cincin orbit */
+.pl__orb { --s: clamp(200px, 34vmin, 300px); position: relative; width: var(--s); height: var(--s); margin-bottom: clamp(8px, 2vh, 20px); }
+.pl__globe { position: relative; display: block; width: 100%; height: 100%; }
+.pl-full .pl__globe { animation: pl-pulse 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pl-pulse { 40% { transform: scale(1.07); filter: brightness(1.5); } }
+.pl__ring { position: absolute; inset: -13%; border-radius: 50%; border: 1px solid #ffffff14; animation: pl-spin 9s linear infinite; pointer-events: none; }
+.pl__ring::after {                                                          /* titik kecil yang mengorbit */
+  content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: #cfe3ff; box-shadow: 0 0 12px 2px #8fb4e3;
+}
+.pl__ring--2 { inset: -27%; border: 1px dashed #ffffff0f; animation-duration: 16s; animation-direction: reverse; }
+.pl__ring--2::after { width: 4px; height: 4px; margin-left: -2px; top: -2px; background: #8fb4e3; box-shadow: 0 0 8px 1px #8fb4e3aa; }
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+
+/* Angka persen: perak metalik tipis, nol di depan diredupkan */
+.pl__pct { display: flex; align-items: flex-start; font-size: clamp(3.4rem, 10vw, 6.2rem); font-weight: 200; line-height: 1; letter-spacing: -0.04em; }
+.pl__d {
+  display: inline-block; width: 0.62em; text-align: center; transition: opacity 0.3s;
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.pl__d.is-dim { opacity: 0.2; }
+.pl__pct small { margin: 0.35em 0 0 0.1em; font-size: 0.26em; letter-spacing: 0; color: var(--accent); }
+
+/* Kata bergantian: tipis · tebal · garis tepi (sama dengan judul hero) */
+.pl__words { display: flex; gap: 0.6em; font-size: clamp(0.95rem, 2vw, 1.2rem); letter-spacing: 0.02em; }
+.pl__words span { opacity: 0.25; transition: opacity 0.45s, text-shadow 0.45s; }
+.pl__words .is-thin { font-weight: 200; }
+.pl__words .is-bold { font-weight: 500; }
+.pl__words .is-outline { font-weight: 400; color: transparent; -webkit-text-stroke: 1px #dfe3ea; }
+.pl__words .is-on { opacity: 1; }
+.pl__words .is-thin.is-on, .pl__words .is-bold.is-on { text-shadow: 0 0 18px #8fb4e377; }
+
+/* Pojok atas & bawah */
+.pl__top, .pl__bottom { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: clamp(18px, 3vw, 32px) clamp(20px, 4vw, 48px); }
+.pl__top { top: 0; }
+.pl__bottom { bottom: 2px; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); }
+.pl__brand { display: inline-flex; align-items: center; gap: 12px; font-size: 0.8rem; letter-spacing: 0.32em; font-weight: 400; }
+.pl__brand svg { width: 20px; height: 20px; color: #fff; }
+.pl__pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 99px;
+  background: #ffffff0a; border: 1px solid var(--line); font-size: var(--fs-xs); color: #d4d8de;
+}
+.pl__pill::before { content: "✦"; font-size: 10px; color: var(--accent); animation: pl-twinkle 1.6s ease-in-out infinite; }
+@keyframes pl-twinkle { 50% { opacity: 0.25; transform: scale(0.7); } }
+
+/* Garis progres di dasar layar */
+.pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ffffff0f; }
+.pl__bar i {
+  display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #3b3f48, #8fb4e3 70%, #fff); box-shadow: 0 0 14px 1px #8fb4e3;
+}
+
+/* Animasi masuk tiap elemen (muncul dari buram) */
+.pl__in { animation: pl-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@keyframes pl-in { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+@media (max-width: 560px) { .pl__pill { display: none; } .pl__words { font-size: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) { .preloader { display: none !important; } }

@@ -10,18 +10,56 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/og-image.jpg" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    /* Preloader: tampil sekali per sesi tab (tambahkan ?preload di URL untuk memaksa tampil lagi) */
+    (function () {
+      var r = document.documentElement; r.classList.add("js");
+      try {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || (sessionStorage.getItem("pl-seen") && !/[?&]preload/.test(location.search))) { r.classList.add("no-preloader"); return; }
+      } catch (e) {}
+      r.classList.add("is-preloading");
+      setTimeout(function () {                           /* jaring pengaman terakhir: situs tidak boleh terkunci */
+        if (!r.classList.contains("is-preloading")) return;
+        r.classList.remove("is-preloading");
+        var p = document.getElementById("preloader"); if (p) p.remove();
+        window.dispatchEvent(new Event("preloader:done"));
+      }, 15000);
+    })();
+  </script>
   <link rel="stylesheet" href="src/styles/tokens.css" />
   <link rel="stylesheet" href="src/styles/base.css" />
   <link rel="stylesheet" href="src/styles/shell.css" />
   <link rel="stylesheet" href="src/styles/components.css" />
   <link rel="stylesheet" href="src/styles/home.css" />
   <link rel="stylesheet" href="src/styles/motion.css" />
+  <link rel="stylesheet" href="src/styles/scrollrail.css" />
+  <link rel="stylesheet" href="src/styles/preloader.css" />
 </head>
 <body id="top">
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="pl__panel pl__panel--t"></div>
+    <div class="pl__panel pl__panel--b"></div>
+    <div class="pl__stage" aria-hidden="true">
+      <div class="pl__top pl__in" style="--d:.2s">
+        <span class="pl__brand"><svg viewBox="0 0 64 64" focusable="false"><path d="M28 4h8l26 56H44L32 34 20 60H2z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="51" r="4.5" fill="currentColor"/></svg>ANDRA</span>
+        <span class="pl__pill">loading portfolio</span>
+      </div>
+      <div class="pl__core">
+        <div class="pl__orb pl__in" style="--d:.1s"><i class="pl__ring"></i><i class="pl__ring pl__ring--2"></i><canvas class="pl__globe"></canvas></div>
+        <div class="pl__pct pl__in" style="--d:.3s"><span class="pl__d is-dim">0</span><span class="pl__d is-dim">0</span><span class="pl__d">0</span><small>%</small></div>
+        <p class="pl__words pl__in" style="--d:.45s"><span class="is-thin">Design</span><span class="is-bold">Code</span><span class="is-outline">&amp; Data</span></p>
+      </div>
+      <div class="pl__bottom pl__in" style="--d:.35s"><span>Student portfolio</span><span>&copy; 2026</span></div>
+      <div class="pl__bar"><i></i></div>
+    </div>
+    <div class="pl__line"></div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="site-header"></div>
   <main id="main">
@@ -72,7 +110,7 @@
 
     <section class="sec" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__photo reveal"><div class="about__frame"><img src="assets/images/profile/about.webp" alt="andra at work" loading="lazy" draggable="false" onerror="this.outerHTML='<div class=&quot;frame__placeholder&quot;>Another photo</div>'" /></div></div>
+        <div class="about__photo reveal"><div class="about__frame"><img src="assets/images/profile/profile.webp" alt="andra at work" loading="lazy" draggable="false" onerror="this.outerHTML='<div class=&quot;frame__placeholder&quot;>Another photo</div>'" /></div></div>
         <div class="about__text reveal">
           <span class="pill pill--i">hello, nice to meet you</span>
           <h2 class="h2" id="about-title">About <em>Me</em></h2>
@@ -134,6 +172,7 @@
     </section>
   </main>
   <div id="site-footer"></div>
+  <script src="src/scripts/preloader.js"></script>
   <script src="src/data/site.js"></script>
   <script src="src/scripts/layout.js"></script>
   <script src="src/scripts/main.js"></script>
@@ -141,6 +180,7 @@
   <script src="src/scripts/home.js"></script>
   <script src="src/scripts/hero.js"></script>
   <script src="src/scripts/contact.js"></script>
+  <script src="src/scripts/scrollrail.js"></script>
   <script src="src/scripts/motion.js"></script>
 </body>
 </html>

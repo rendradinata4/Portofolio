@@ -1,0 +1,61 @@
+/* scrollrail.css — penanda scroll minimalis di tepi kanan layar.
+   Garis tipis + isian putih + satu titik penanda posisi + titik kecil per section (bisa diklik).
+   Nama section tampil sebagai teks polos saat aktif/di-hover. Warna aksen --rail-accent diisi JS
+   (di detail project mengikuti warna bidang). */
+
+.rail {
+  --rail-accent: var(--accent);
+  --rail-h: min(44vh, 360px);                      /* tinggi rel */
+  position: fixed; right: 20px; top: 50%; translate: 0 -50%; z-index: 60;
+  opacity: 0; pointer-events: none; transition: opacity 0.5s;
+}
+.rail.is-ready { opacity: 0.55; pointer-events: auto; }     /* samar saat diam */
+.rail.is-ready:hover, .rail.is-moving { opacity: 1; }       /* jelas saat scroll atau di-hover */
+
+.rail__track { position: relative; width: 20px; height: var(--rail-h); }
+.rail__track::before {                              /* garis dasar */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; translate: -50% 0; background: #ffffff26;
+}
+.rail__fill {                                       /* bagian yang sudah dilewati */
+  position: absolute; top: 0; left: 50%; width: 1px; height: 100%; translate: -50% 0;
+  background: #fff; transform-origin: top; transform: scaleY(var(--t, 0));
+}
+
+/* ---------- titik section ---------- */
+.rail__node { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 20px; height: 20px; translate: -50% -50%; display: grid; place-items: center; outline: none; }
+.rail__node b { width: 5px; height: 5px; border-radius: 50%; background: #000; border: 1px solid #ffffff59; transition: background 0.25s, border-color 0.25s, scale 0.25s; }
+.rail__node.is-passed b { background: #fff; border-color: #fff; }
+.rail__node.is-active b { background: var(--rail-accent); border-color: var(--rail-accent); scale: 1.6; }
+.rail__node:hover b, .rail__node:focus-visible b { scale: 1.6; border-color: #fff; }
+.rail__node span {                                  /* nama section: teks polos di kiri titik */
+  position: absolute; right: calc(100% + 4px); top: 50%; translate: 6px -50%; white-space: nowrap;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  text-shadow: 0 0 12px #000, 0 0 4px #000;       /* tetap terbaca di atas gambar */
+}
+.rail__node.is-active span, .rail__node:hover span, .rail__node:focus-visible span { opacity: 1; translate: 0 -50%; }
+.rail__node:not(.is-active) span { color: var(--mut); }
+.rail__node:hover { z-index: 3; }
+
+/* ---------- titik penanda posisi ---------- */
+.rail__thumb {
+  position: absolute; left: 50%; top: calc(var(--t, 0) * 100%); z-index: 2; translate: -50% -50%; pointer-events: none;
+  width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #000;
+  transition: scale 0.3s;
+}
+.rail.is-moving .rail__thumb { scale: 1.3; }
+
+/* ---------- layar kecil: lebih tipis, tanpa teks ---------- */
+@media (max-width: 900px) {
+  .rail { right: 4px; --rail-h: min(36vh, 260px); }
+  .rail__node span { display: none; }
+  .rail__track { width: 14px; }
+  .rail__node { width: 14px; height: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .rail, .rail * { transition: none !important; } }
+@media print { .rail { display: none; } }
+
+/* scrollbar bawaan browser disembunyikan: penunjuk posisi sekarang adalah rel ini.
+   Halaman tetap bisa di-scroll dengan roda mouse, trackpad, sentuh, keyboard, dan klik titik section. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }

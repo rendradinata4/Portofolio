@@ -12,9 +12,10 @@
   const maxScroll = () => root.scrollHeight - innerHeight;   // batas scroll paling bawah
 
   /* ---------- 1. Kondisi "sudah dimuat" untuk animasi masuk hero ---------- */
-  function markLoaded() { requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-loaded"))); }
+  const whenReady = (fn) => (root.classList.contains("is-preloading") ? addEventListener("preloader:done", fn, { once: true }) : fn());   // tunggu layar loading selesai (preloader.js)
+  function markLoaded() { whenReady(() => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-loaded")))); }
   if (document.readyState === "complete") markLoaded(); else addEventListener("load", markLoaded);
-  setTimeout(() => root.classList.add("is-loaded"), 1500);   // jaring pengaman bila event load tertunda
+  setTimeout(() => whenReady(() => root.classList.add("is-loaded")), 1500);   // jaring pengaman bila event load tertunda
 
   if (reduce) { root.classList.add("is-loaded"); return; }
 
@@ -71,15 +72,10 @@
     });
   }
 
-  /* ---------- 4. Progres scroll + navbar auto-hide ---------- */
-  const bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
+  /* ---------- 4. Navbar auto-hide (indikator progres scroll sekarang ditangani scrollrail.js) ---------- */
   let lastY = scrollY;
   function onScroll() {
     const y = scrollY, m = maxScroll();
-    bar.style.transform = `scaleX(${m > 0 ? y / m : 0})`;                  // lebar bar = persentase scroll
     const nav = document.querySelector(".navbar");
     const menuOpen = document.querySelector("#mobile-menu.is-open");
     if (nav) {
@@ -204,7 +200,7 @@
   })(performance.now());
 
   /* ---------- 8. Semua kartu: tilt 3D + kilau; tombol magnetik ---------- */
-  const TILT = ".card, .glass, .cell, .panel, .pcard, .cta-card, .tile-i, .about__photo, .hero__float";   // SEMUA jenis kartu
+  const TILT = ".card, .glass, .cell, .panel, .pcard, .cta-card, .tile-i, .about__photo, .hero__float, .pd-box";   // SEMUA jenis kartu (.pd-box = kotak Tools & Links di detail project)
   const MAG = ".btn--primary, .navbar__cta";
   let tilted = null, magnet = null;
   const resetTilt = (el) => {                                      // kartu kembali datar dengan transisi halus

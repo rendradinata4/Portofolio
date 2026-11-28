@@ -12,19 +12,11 @@
 .navbar.is-scrolled { background: #000000b8; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }   /* di puncak halaman transparan, setelah scroll jadi kaca gelap */
 .navbar.is-scrolled::after { opacity: 1; }
 .navbar__row { display: flex; align-items: center; gap: 44px; min-height: 68px; }
-.navbar__logo {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 1.2rem; font-weight: 400; letter-spacing: -0.01em;
-  text-transform: capitalize;       /* "ANDRA" tampil sebagai "Andra" */
-}
-.navbar__logo::before {             /* ikon logo: kubus kaca kecil */
-  content: "";
-  width: 22px; height: 22px; border-radius: 6px;
-  background:
-    linear-gradient(135deg, #ffffff55 0 48%, transparent 48%),
-    linear-gradient(135deg, #6c7a92, #2a3140);
-  box-shadow: inset 0 0 0 1px #ffffff40;
-}
+.navbar__logo { display: inline-flex; align-items: center; color: #fff; }
+.logo-mark { display: block; width: 30px; height: 30px; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.logo-mark__dot { transition: fill 0.3s; }
+.navbar__logo:hover .logo-mark { translate: 0 -2px; }                 /* logo naik sedikit saat di-hover */
+.navbar__logo:hover .logo-mark__dot { fill: var(--accent); }          /* titik berubah ke warna aksen */
 .navbar__menu { display: flex; gap: 28px; font-size: 0.875rem; margin-right: auto; }   /* margin-right:auto mendorong tombol bulat ke kanan */
 .navbar__link { position: relative; padding: 6px 0; color: #aeb4be; transition: color 0.25s; }
 .navbar__link::after {              /* garis bawah tipis: melebar dari tengah saat hover / halaman aktif */
@@ -72,12 +64,8 @@
   border-top: 1px solid var(--line);
 }
 .footer__brand { display: grid; gap: 14px; align-content: start; }
-.footer__name { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 400; text-transform: capitalize; }
-.footer__name::before {                         /* ikon logo yang sama dengan navbar */
-  content: ""; width: 22px; height: 22px; border-radius: 6px;
-  background: linear-gradient(135deg, #ffffff55 0 48%, transparent 48%), linear-gradient(135deg, #6c7a92, #2a3140);
-  box-shadow: inset 0 0 0 1px #ffffff40;
-}
+.footer__name { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 400; text-transform: capitalize; }
+.footer__name .logo-mark { width: 28px; height: 28px; }
 .footer__desc { color: var(--mut); font-size: 0.9rem; max-width: 30ch; }
 .footer__col h3 { font-size: 1rem; font-weight: 400; color: #fff; margin-bottom: 16px; }
 .footer__col ul { display: grid; gap: 10px; }

@@ -8,6 +8,9 @@ function getCurrentPage() {
 // Di halaman 404 link harus absolut ("/"), karena URL-nya bisa bertingkat
 const BASE = () => (getCurrentPage() === "other" ? "/" : "");
 
+// Logo: huruf A berbentuk panah naik + titik. Memakai currentColor supaya warnanya mengikuti CSS.
+const LOGO = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M28 4h8l26 56H44L32 34 20 60H2z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="logo-mark__dot" cx="32" cy="51" r="4.5" fill="currentColor"/></svg>`;
+
 function renderNavbar() {
   const mount = document.getElementById("site-header");
   if (!mount) return;
@@ -21,7 +24,7 @@ function renderNavbar() {
   mount.innerHTML = `
     <nav class="navbar" aria-label="Main navigation"><div class="container">
       <div class="navbar__row">
-        <a class="navbar__logo" href="${BASE()}index.html" aria-label="${SITE.name} — Home">${SITE.monogram}</a>
+        <a class="navbar__logo" href="${BASE()}index.html" aria-label="${SITE.name} — Home">${LOGO}</a>
         <div class="navbar__menu">
           <a class="navbar__link ${key("home")}" data-key="home" href="${home}">Home</a>
           <a class="navbar__link" data-key="about" href="${about}">About</a>
@@ -80,7 +83,7 @@ function renderFooter() {
     <footer class="footer"><div class="container">${cta}
       <div class="footer__grid">
         <div class="footer__brand">
-          <div class="footer__name">${SITE.monogram}</div>
+          <div class="footer__name">${LOGO}<span>${SITE.monogram}</span></div>
           <p class="footer__desc">Design, code and data projects by an Information Systems student.</p>
         </div>
         <nav class="footer__col" aria-label="Footer">

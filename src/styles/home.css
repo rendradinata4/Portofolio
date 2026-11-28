@@ -7,7 +7,7 @@
 
 /* ================= HERO ================= */
 .hero { position: relative; padding: 8px 0 0; overflow: clip; }
-.hero__stage { position: relative; isolation: isolate; padding: 28px 0 150px; }   /* ruang bawah: bola tampak menyembul di bawah bilah */
+.hero__stage { position: relative; isolation: isolate; padding: 28px 0 48px; }   /* bilah ada di dasar hero; bola tampak di ruang antara judul dan bilah */
 .hero__stage::before {                           /* kabut biru di belakang bola */
   content: ""; position: absolute; left: 50%; bottom: -6%; width: min(1200px, 130%); height: 75%; transform: translateX(-50%);
   background: radial-gradient(ellipse at 50% 85%, #3f6bb030, transparent 65%); pointer-events: none; z-index: -2;
@@ -79,7 +79,7 @@
 
 .hero__bar {                                     /* bilah kaca ala form pencarian (referensi Moon Travel) */
   display: grid; grid-template-columns: 1.3fr 1.3fr 0.9fr auto; align-items: stretch;
-  width: 100%; margin: var(--sp-6) auto 0; padding: 10px; border-radius: var(--r-lg);
+  width: 100%; margin: clamp(100px, 11vw, 160px) auto 0; padding: 10px; border-radius: var(--r-lg);   /* jarak besar = ruang untuk bola di atas bilah */
   background: linear-gradient(160deg, #ffffff12, #05060900), #07080bcc;
 }
 .hero__cell { display: grid; align-content: center; gap: 6px; padding: 10px 20px; border-left: 1px solid var(--line); }
@@ -200,6 +200,24 @@
   border-color: #8fb4e340;
 }
 
+/* ================= SKILLS: perapihan layout =================
+   - isi kartu rata ATAS (judul, deskripsi, chip sejajar antar-kartu)
+   - kartu Tools & Languages: lebar penuh, judul di kiri, tile di kanan (tinggi seimbang) */
+.svc .cell { min-height: 0; gap: var(--sp-2); }
+.svc .cell__body { margin-top: 0; gap: 14px; }
+.svc .cell h3 { min-height: 34px; }                 /* tinggi sama dengan yang punya label "Still Learning" */
+.svc .cell p { min-height: 2.8em; }                  /* deskripsi 1-2 baris tetap menempati ruang yang sama */
+.cell--wide { display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-4); align-items: start; }
+.cell--wide .cell__head { display: grid; gap: var(--sp-2); align-content: start; }
+.cell--wide .cell__head p { min-height: 0; }
+.cell--wide .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.cell--wide .tile { min-height: 52px; }
+@media (max-width: 860px) {
+  .cell--wide { grid-template-columns: 1fr; gap: var(--sp-3); }
+  .cell--wide .tiles { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .svc .cell p { min-height: 0; }
+}
+
 /* ================= CONTACT ================= */
 .contact__card { margin-bottom: var(--sp-2); min-height: 320px; }
 .contact__card .cta-card__text { max-width: 520px; }
@@ -231,7 +249,7 @@
   .hero__title { margin-top: var(--sp-3); }
   .hero__desc { position: static; max-width: 36ch; margin-top: var(--sp-3); text-align: center; padding-top: 0; }
   .hero__desc::before { display: none; }
-  .hero__bar { grid-template-columns: 1fr 1fr; margin-top: var(--sp-4); }
+  .hero__bar { grid-template-columns: 1fr 1fr; margin-top: clamp(120px, 34vw, 170px); }
   .hero__cell { padding: 12px 14px; border-left: 0; }
   .hero__cell:nth-child(2) { border-left: 1px solid var(--line); }
   .hero__cell:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--line); }

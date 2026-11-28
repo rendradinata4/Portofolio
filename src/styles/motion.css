@@ -7,15 +7,6 @@
 body { animation: page-in 0.6s ease both; }
 body.is-leaving { opacity: 0; transition: opacity 0.25s ease; }          /* halaman lama memudar keluar saat klik link */
 
-/* ================= PROGRES SCROLL (garis tipis di paling atas) ================= */
-.scroll-progress {
-  position: fixed; left: 0; top: 0; width: 100%; height: 2px; z-index: 70;
-  transform: scaleX(0); transform-origin: left;                           /* lebar diubah JS lewat scaleX 0..1 */
-  background: linear-gradient(90deg, #6e93c4, #cfe3ff, #8f7be8);
-  box-shadow: 0 0 12px #8fb4e3aa;
-  pointer-events: none;
-}
-
 /* ================= NAVBAR: sembunyi saat scroll turun, muncul saat scroll naik ================= */
 .navbar { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .navbar.nav-hidden { transform: translateY(-130%); }
@@ -98,7 +89,7 @@ body.is-leaving { opacity: 0; transition: opacity 0.25s ease; }          /* hala
 
 /* ================= HORMATI "KURANGI GERAKAN" ================= */
 @media (prefers-reduced-motion: reduce) {
-  .dotgrid, .cur-dot, .cur-ring, .scroll-progress { display: none; }
+  .dotgrid, .cur-dot, .cur-ring { display: none; }
   .js .hero h1 span, .js .hero .badge, .js .hero__card, .js .hero .orb { opacity: 1; transform: none; filter: none; }
   .js .sec__head.reveal, .js .page-head .reveal { filter: none; transform: none; }
 }
